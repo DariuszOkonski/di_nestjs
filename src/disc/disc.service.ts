@@ -1,4 +1,14 @@
 import { Injectable } from '@nestjs/common';
+import { PowerService } from '../power/power.service.js';
 
 @Injectable()
-export class DiscService {}
+export class DiscService {
+  constructor(public powerService: PowerService) {}
+
+  getData() {
+    console.log('Drawing 20 watts of power from PowerService');
+    this.powerService.supplyPower(20);
+
+    return 'data!';
+  }
+}
