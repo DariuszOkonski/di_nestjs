@@ -1,4 +1,4 @@
-import { Controller } from '@nestjs/common';
+import { Controller, Get } from '@nestjs/common';
 import { CpuService } from '../cpu/cpu.service.js';
 import { DiscService } from '../disc/disc.service.js';
 
@@ -9,8 +9,8 @@ export class ComputerController {
     private discService: DiscService,
   ) {}
 
+  @Get()
   run() {
-    this.cpuService.compute(1, 2);
-    this.discService.getData();
+    return [this.cpuService.compute(1, 2), this.discService.getData()];
   }
 }
