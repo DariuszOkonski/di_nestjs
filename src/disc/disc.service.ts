@@ -3,7 +3,7 @@ import { PowerService } from '../power/power.service.js';
 
 @Injectable()
 export class DiscService {
-  constructor(public powerService: PowerService) {}
+  constructor(private powerService: PowerService) {}
 
   getData() {
     console.log('Drawing 20 watts of power from PowerService');
